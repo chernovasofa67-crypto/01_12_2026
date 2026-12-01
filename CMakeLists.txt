@@ -3,4 +3,6 @@ project(01_12_2026)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(01_12_2026 main.cpp)
+add_executable(01_12_2026 main.cpp
+        DList.cpp
+        DList.h)
