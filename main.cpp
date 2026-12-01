@@ -1,18 +1,32 @@
+// 1 //
 #include <iostream>
-
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+#include "DList.h"
+using namespace std;
 
 int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    DList<int> list;
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    list.push_back(10);
+    list.push_back(20);
+    list.push_back(30);
+    cout << "Початковий список: ";
+    list.show();
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
-    }
+    list.push_front(5);
+    cout << "Після push_front(5): ";
+    list.show();
+
+    list.insertBefore(20, 15);
+    cout << "Після insertBefore(20, 15): ";
+    list.show();
+
+    list.insertAfter(20, 25);
+    cout << "Після insertAfter(20, 25): ";
+    list.show();
+
+    list.erase(15);
+    cout << "Після erase(15): ";
+    list.show();
 
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
